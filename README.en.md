@@ -2,7 +2,7 @@
 
 # EventDesk · Event registration and check-in
 
-[ZhiHua Technology (Shanghai Rujing Zhihua Information Technology Co., Ltd.)](https://www.zhuatech.cn/) · v1.0.0 · Spring Boot 4, Vue 3 and MySQL 8.4
+[ZhiHua Technology (Shanghai Rujing Zhihua Information Technology Co., Ltd.)](https://www.zhuatech.cn/) · v1.1.0 · Spring Boot 4, Vue 3 and MySQL 8.4
 
 For community events, workshops and meetups. Publish an event, share its registration QR code, manage attendance and check entire groups in and out. Fees are recorded after offline payment.
 
@@ -79,6 +79,14 @@ Review signups, attendance, departures and net receipts by event. CSV exports co
 
 ![Staff accounts](docs/images/accounts.png)
 
+Search by name or account and filter by status. View or edit an employee without losing your place in the list.
+
+![Employee details](docs/images/staff-detail.png)
+
+![Edit employee](docs/images/staff-edit.png)
+
+<img src="docs/images/staff-phone.png" width="224" alt="Staff list"> <img src="docs/images/staff-view.png" width="224" alt="Details"> <img src="docs/images/staff-form.png" width="224" alt="Edit">
+
 #### Roles
 
 ![Roles](docs/images/roles.png)
@@ -137,6 +145,7 @@ npx playwright install chromium
 WEB_PORT=15332 node scripts/init-env.js .env.qa
 docker compose -p eventdeskqa --env-file .env.qa up -d --build --wait --wait-timeout 180
 CHANNEL=chromium QUEUE_TEST_ENV=.env.qa npm run test:enterprise
+CHANNEL=chromium QUEUE_TEST_ENV=.env.qa node test/console.js
 docker compose -p eventdeskqa --env-file .env.qa stop
 ```
 
